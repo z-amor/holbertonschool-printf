@@ -2,6 +2,7 @@
 
 int main(void)
 {
-_printf("Hello Voyager C31!\n");
+_printf("Hi Voyager C31!\n");
+_printf("Welcome to The Holberton Escape\n");
 return (0);
 }
