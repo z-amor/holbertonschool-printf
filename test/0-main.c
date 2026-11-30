@@ -2,6 +2,6 @@
 
 int main(void)
 {
-_printf("Hello Holberton!\n");
+_printf("Hello Voyager C31!\n");
 return (0);
 }
