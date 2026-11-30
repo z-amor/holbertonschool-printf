@@ -22,5 +22,6 @@ _printf("You've been debugging for hours, but suddenly, "
 "Time is running out.\n"
 "Your bladder is not a renewable resource.\n\n"
 "What will you do?\n");
+_printf("Room %i: %s\nProgress: %d%%\n", 1, "Corridor", 0);
 return (0);
 }
