@@ -2,7 +2,21 @@
 
 int main(void)
 {
-_printf("Hi Voyager C31!\n");
-_printf("Welcome to The Holberton Escape\n");
+/*Greetings*/
+_printf("Greetings Voyager C31!\nWelcome to The Holberton Escape\n\n");
+/*Room 1 description*/
+_printf("You've been debugging for hours, but suddenly, "
+"a much greater problem demands your attention.\n\n"
+"You desperately need to go to the bathroom.\n"
+"You stand up and head towards the exit.\n"
+"But something stands in your way.\n"
+"Or rather... someone.\n\n"
+"RAMI!\n\n"
+"He stands between you and your freedom, armed with "
+"a Nerf gun and an apparently unlimited desire to debate.\n"
+"You must find a way out.\n"
+"Time is running out.\n"
+"Your bladder is not a renewable resource.\n\n"
+"What will you do?\n");
 return (0);
 }
