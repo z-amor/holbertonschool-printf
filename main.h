@@ -3,6 +3,18 @@
 #include <stdarg.h>
 #include <unistd.h>
 
+/**
+ * struct specifiers - maps a format character to its handler.
+ * @c: format character handled by this entry.
+ * @funct: function that prints the matching argument.
+ */
+
+typedef struct specifiers
+{
+char c;
+int (*funct)(va_list *);
+} specifiers_t;
+
 int _printf(const char *format, ...);
 int _putchar(char c);
 

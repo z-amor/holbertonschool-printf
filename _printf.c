@@ -20,6 +20,30 @@ if (_putchar(format[i]) != 1)
 va_end(args);
 return (-1);
 }
+if (format[i] == '%')
+{
+if (i == 'c')
+{
+va_arg(args, char);
+}
+else if (i == 's')
+{
+va_arg(args, char *);
+}
+else if (i == 'd' || i == 'i')
+{
+va_arg(args, int);
+}
+else if (i == '%')
+{
+va_arg(args, int);
+}
+else
+{
+return (0);
+}
+
+}
 count++;
 }
 va_end(args);
