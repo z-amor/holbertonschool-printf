@@ -19,6 +19,8 @@ int _printf(const char *format, ...);
 int _putchar(char c);
 int print_char(va_list *args);
 int print_string(va_list *args);
+int print_number(va_list *args);
+int print_int(va_list *args);
 int (*get_function(char c))(va_list *);
 
 #endif
