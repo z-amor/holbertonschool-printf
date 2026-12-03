@@ -1,5 +1,4 @@
 #include "main.h"
-
 /**
  * get_function - finds the function matching a format specifier
  * @c: Format specifier to search for
@@ -10,10 +9,10 @@ int (*get_function(char c))(va_list *)
 {
 specifiers_t specifiers[] = {
 {'c', print_char},
+{'s', print_string},
 {'\0', NULL}
 };
 int i;
-
 for (i = 0; specifiers[i].c != '\0'; i++)
 {
 if (specifiers[i].c == c)
