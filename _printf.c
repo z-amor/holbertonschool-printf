@@ -4,18 +4,20 @@
  * _printf - produces output according to a format
  * @format: The format string
  *
- * Return: The number of characters printed, or -1 on error
+ * Return: Number of characters printed, or -1 on error
  */
 int _printf(const char *format, ...)
 {
 	va_list args;
-	int i = 0, count = 0;
+	int i, count = 0, result;
+	int (*funct)(va_list *);
 
 	if (format == NULL)
 		return (-1);
 
 	va_start(args, format);
-	while (format[i] != '\0')
+
+	for (i = 0; format[i] != '\0'; i++)
 	{
 		if (format[i] == '%')
 		{
@@ -24,21 +26,24 @@ int _printf(const char *format, ...)
 				va_end(args);
 				return (-1);
 			}
-			/* Match format[i + 1] via specifiers_t array, call handler(&args),
-			 * add returned count (or handle -1), and advance i by 1 (+1 in loop = +2)
-			 */
-			i++;
+			funct = get_function(format[i + 1]);
+			if (funct != NULL)
+			{
+				result = funct(&args);
+				i++;
+			}
+			else
+				result = _putchar(format[i]);
 		}
 		else
+			result = _putchar(format[i]);
+
+		if (result < 0)
 		{
-			if (_putchar(format[i]) != 1)
-			{
-				va_end(args);
-				return (-1);
-			}
-			count++;
+			va_end(args);
+			return (-1);
 		}
-		i++;
+		count += result;
 	}
 	va_end(args);
 	return (count);
