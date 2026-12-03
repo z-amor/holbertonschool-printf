@@ -1,5 +1,4 @@
 #include "main.h"
-
 /**
  * print_char - prints a character
  * @args: Pointer to the variadic argument list
