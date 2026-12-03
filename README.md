@@ -86,7 +86,7 @@ The game is stored separately from the root library files so it does not interfe
 To compile and run the test game (adjust the path if kept in a `tests/` directory):
 
 ```bash
-gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c tests/escape_game.c -o test_printf
+gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c tests/escape_game.c -o escape_test
 ./escape_test
 ```
 
@@ -103,5 +103,5 @@ We tested `_printf` against standard `printf` across both normal inputs and edge
 
 ## Authors
 
-* **DRAGO Jeanne** — [\[GitHub link\]](https://github.com/Jeanne11369)
-* **AMOR Zahra** — [\[GitHub link\]](https://github.com/z-amor)
+* **DRAGO Jeanne** — [\[GitHub\]](https://github.com/Jeanne11369)
+* **AMOR Zahra** — [\[GitHub\]](https://github.com/z-amor)

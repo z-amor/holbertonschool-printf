@@ -41,7 +41,7 @@ if (n < 0)
 if (_putchar('-') != 1)
 return (-1);
 count++;
-/* Avoid signed overflow */
+/* Avoid signed overflow INT_MIN */
 num = (unsigned int)(-(n + 1)) + 1;
 }
 else
