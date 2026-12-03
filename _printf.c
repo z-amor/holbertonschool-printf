@@ -17,16 +17,17 @@ for (i = 0; format[i] != '\0'; i++)
 {
 if (format[i] == '%')
 {
+/* Trailing '%' with no specifier is invalid */
 if (format[i + 1] == '\0')
 {
 va_end(args);
 return (-1);
 }
-funct = get_function(format[i + 1]);
+funct = dispatcher(format[i + 1]);
 if (funct != NULL)
 {
 result = funct(&args);
-i++;
+i++; /* Skip the specifier character */
 }
 else
 result = _putchar(format[i]);

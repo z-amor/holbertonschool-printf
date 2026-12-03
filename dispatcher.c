@@ -1,12 +1,13 @@
 #include "main.h"
 /**
- * get_function - finds the function matching a format specifier
+ * dispatcher - finds the function matching a format specifier
  * @c: Format specifier to search for
  *
  * Return: Matching function pointer, or NULL if not found
  */
-int (*get_function(char c))(va_list *)
+int (*dispatcher(char c))(va_list *)
 {
+/* Lookup table ended by a null sentinel */
 specifiers_t specifiers[] = {
 {'c', print_char},
 {'s', print_string},

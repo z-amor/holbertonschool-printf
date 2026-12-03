@@ -8,6 +8,7 @@
 int print_char(va_list *args)
 {
 int character;
+/* Variadic arguments promote char to int */
 character = va_arg(*args, int);
 return (_putchar(character));
 }

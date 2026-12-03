@@ -9,6 +9,7 @@ int print_number(unsigned int n)
 {
 int count = 0;
 int sub;
+/* Print higher digits first via recursion */
 if (n / 10 > 0)
 {
 sub = print_number(n / 10);
@@ -21,6 +22,7 @@ return (-1);
 count++;
 return (count);
 }
+
 /**
  * print_int - prints a signed integer
  * @args: pointer to the variadic argument list
@@ -39,6 +41,7 @@ if (n < 0)
 if (_putchar('-') != 1)
 return (-1);
 count++;
+/* Avoid signed overflow */
 num = (unsigned int)(-(n + 1)) + 1;
 }
 else
