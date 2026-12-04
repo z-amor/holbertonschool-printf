@@ -1,5 +1,7 @@
 #include "../main.h"
 #include <stdio.h>
+#include "game.h"
+
 
 /**
  * main - Entry point for The Holberton Escape test game
@@ -13,15 +15,15 @@ int main(void)
 
 	/* Greetings */
 	_printf("\n==================================================\n");
-	_printf("   GREETINGS VOYAGER C31!\n");
-	_printf("   WELCOME TO THE HOLBERTON ESCAPE\n");
+	_printf(BOLD CYAN "   GREETINGS VOYAGER C31!\n" RESET);
+	_printf(BLUE "   WELCOME TO THE HOLBERTON ESCAPE\n" RESET);
 	_printf("==================================================\n\n");
 
 	while (!won)
 	{
 		/* Game progress - Room 1 */
 		_printf("--------------------------------------------------\n");
-		_printf("  [ ROOM %i : %s ]  |  Progress: %d%%\n", 1, "CLASSROOM", 0);
+		_printf(BLUE "  [ ROOM %i : %s ]  |  Progress: %d%%\n" RESET, 1, "CLASSROOM", 0);
 		_printf("--------------------------------------------------\n\n");
 
 		/* Room 1 description */
@@ -39,70 +41,70 @@ int main(void)
 			"Your bladder is not a renewable resource.\n\n");
 
 		/* Choices */
-		_printf("What will you do?\n"
+		_printf(CYAN "What will you do?\n" RESET
 			"  1. Start a debate with Rami.\n"
 			"  2. Shoot him with a Nerf gun.\n"
 			"  3. Ask him to step aside.\n\n"
-			"> Your choice: ");
+			REVERSE CYAN "> Your choice: " RESET);
 
-		scanf("%d", &choice);
+		choice = get_choice();
+
+		if (choice == -1)
+			return (0);
 
 		/* The endless debate */
 		if (choice == 1)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ WRONG ANSWER - YOU LOSE ]\n"
-				"--------------------------------------------------\n\n"
+			_printf("\n"
 				"You engage Rami in conversation.\n"
 				"One question leads to another.\n"
 				"You somehow find yourself discussing artificial intelligence,\n"
 				"the meaning of life, Marvel and whether tabs are superior to spaces.\n"
 				"Forty-five minutes later, you're still standing in the classroom.\n");
 			_printf("You have discovered many philosophical truths,\n"
-				"but none of them will help your bladder.\n\n"
-				"  >>> MISSION FAILED. Back to the classroom. <<<\n\n");
+				"but none of them will help your bladder.\n\n");
+			_printf(RED "  >>> MISSION FAILED. Back to the classroom. <<<\n\n" RESET);
 			continue;
 		}
 		/* The Nerf battle */
 		else if (choice == 2)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ WRONG ANSWER - YOU LOSE ]\n"
-				"--------------------------------------------------\n\n"
+			_printf("\n"
                 "You grab a Nerf gun and prepare for combat.\n"
 				"A fierce battle erupts across the classroom.\n\n"
 				"Ten minutes later, you've lost the battle,\n"
 				"your dignity and valuable time.\n"
 				"Your bladder strongly disapproves of your strategic decisions.\n\n"
-				"  >>> MISSION FAILED. Back to the classroom. <<<\n\n");
+				RED "  >>> MISSION FAILED. Back to the classroom. <<<\n\n" RESET );
 			continue;
 		}
 		/* The diplomatic approach */
 		else if (choice == 3)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ ROOM 1 CLEARED ]\n"
-				"--------------------------------------------------\n\n"
+			_printf("\n"
 				"Rami looks at you.\n"
 				"\"Ah, okay.\"\n"
 				"He steps aside.\n"
 				"Apparently, communication is more efficient than debugging.\n"
-				"You've successfully escaped the classroom.\n\n");
+				"You've successfully escaped the classroom.\n\n"
+				"\n--------------------------------------------------\n"
+				GREEN "  [ ROOM 1 CLEARED ]\n" RESET
+				"--------------------------------------------------\n\n");
 		}
 		/* Invalid choice */
 		else
 		{
 			_printf("\n--------------------------------------------------\n"
-				"  [ INVALID CHOICE ]\n"
+				RED "  [ INVALID CHOICE ]\n"
 				"--------------------------------------------------\n\n"
-				"Read the F****** manual!\n\n"
+				"Read the F****** manual!\n\n" RESET
 				"  >>> Back to the classroom. <<<\n\n");
 			continue;
 		}
 
 		/* Game progress - Room 2 */
 		_printf("--------------------------------------------------\n");
-		_printf("  [ ROOM %i : %s ]  |  Progress: %d%%\n", 2, "CORRIDOR", 33);
+		_printf(BLUE "  [ ROOM %i : %s ]  |  Progress: %d%%\n" RESET, 2, "CORRIDOR", 33);
 		_printf("--------------------------------------------------\n\n");
 
 		/* Room 2 description */
@@ -129,55 +131,56 @@ int main(void)
 			"Your bladder is running out of memory.\n\n");
 
 		/* Choices */
-		_printf("What will you do?\n"
+		_printf(CYAN "What will you do?\n" RESET
 			"  1. Join the conversation near the coffee machine.\n"
 			"  2. Quietly sneak upstairs.\n"
 			"  3. Head towards the downstairs bathroom.\n\n"
-			"> Your choice: ");
+			REVERSE CYAN "> Your choice: " RESET);
 
-		scanf("%d", &choice);
+		choice = get_choice();
+
+		if (choice == -1)
+			return (0);
 
 		/* The coffee trap */
 		if (choice == 1)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ INFINITE LOOP DETECTED - MISSION FAILED ]\n"
-				"--------------------------------------------------\n\n"
-				"You stop to answer a seemingly innocent question.\n"
+			_printf("You stop to answer a seemingly innocent question.\n"
 				"\"Hey, do you understand function pointers?\"\n"
 				"Fatal mistake.\n"
 				"Someone opens their laptop.\n"
 				"Another student joins the discussion.\n"
 				"Before you know it, you're explaining the difference\n"
-				"between the stack and the heap.\n");
+				"between the stack and the heap.\n"
+				"\n--------------------------------------------------\n"
+				RED "  [ INFINITE LOOP DETECTED - MISSION FAILED ]\n" RESET 
+				"--------------------------------------------------\n\n");
 
 			_printf("You've somehow become a teaching assistant against your will.\n"
 				"Twenty minutes later, you know more about pointers,\n"
 				"but you're no closer to the bathroom.\n\n"
-				"  >>> MISSION FAILED. Back to the classroom. <<<\n\n");
+				RED "  >>> MISSION FAILED. Back to the classroom. <<<\n\n" RESET );
 			continue;
 		}
 		/* The stealth approach */
 		else if (choice == 2)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ OBSTACLE CLEARED ]\n"
-				"--------------------------------------------------\n\n"
-				"You avoid eye contact.\n"
+			_printf("You avoid eye contact.\n"
 				"You silence your footsteps.\n"
 				"You move past the coffee machine with the precision\n"
 				"of a carefully optimized algorithm.\n"
 				"Nobody notices you.\n"
 				"No conversations. No coffee. No debugging.\n"
 				"For once, your execution is flawless.\n"
-				"You've successfully reached the stairway.\n\n");
+				"You've successfully reached the stairway.\n\n"
+				"\n--------------------------------------------------\n"
+				GREEN "  [ OBSTACLE CLEARED ]\n" RESET
+				"--------------------------------------------------\n\n");
 		}
 		/* Access denied */
 		else if (choice == 3)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ PERMISSION DENIED - MISSION FAILED ]\n"
-				"--------------------------------------------------\n\n"
+			_printf("\n"
 				"You rush towards the downstairs bathroom.\n"
 				"Finally, this nightmare is about to end.\n"
 				"You reach for the door handle.\n\n"
@@ -186,23 +189,23 @@ int main(void)
 				"Still locked.\n\n"
 				"You briefly consider whether sudo privileges would solve the problem.\n"
 				"Unfortunately, physical doors do not recognize terminal commands.\n\n"
-				"  >>> MISSION FAILED. Back to the classroom. <<<\n\n");
+				RED "  >>> MISSION FAILED. Back to the classroom. <<<\n\n" RESET);
 			continue;
 		}
 		/* Invalid choice */
 		else
 		{
 			_printf("\n--------------------------------------------------\n"
-				"  [ INVALID CHOICE ]\n"
+				RED "  [ INVALID CHOICE ]\n"
 				"--------------------------------------------------\n\n"
-				"Read the F****** manual!\n\n"
+				"Read the F****** manual!\n\n" RESET
 				"  >>> Back to the classroom. <<<\n\n");
 			continue;
 		}
 
 		/* Game progress - Room 3 */
 		_printf("--------------------------------------------------\n");
-		_printf("  [ ROOM %i : %s ]  |  Progress: %d%%\n", 3, "STAIRWAY", 66);
+		_printf(BLUE "  [ ROOM %i : %s ]  |  Progress: %d%%\n" RESET, 3, "STAIRWAY", 66);
 		_printf("--------------------------------------------------\n\n");
 
 		/* Room 3 description */
@@ -231,20 +234,21 @@ int main(void)
 			"This is your final challenge.\n\n");
 
 		/* Choices */
-		_printf("Choose wisely:\n"
+		_printf(CYAN "Choose wisely:\n" RESET
 			"  1. Listen to Theo's arguments.\n"
 			"  2. Ignore the obstacles and walk past them.\n"
 			"  3. Retreat because of the squatter.\n\n"
-			"> Your choice: ");
+			REVERSE CYAN "> Your choice: " RESET);
 
-		scanf("%d", &choice);
+		choice = get_choice();
+
+		if (choice == -1)
+			return (0);
 
 		/* The negotiation */
 		if (choice == 1)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ AWAITING FINAL VALIDATION - MISSION FAILED ]\n"
-				"--------------------------------------------------\n\n"
+			_printf("\n"
 				"You decide to listen to Theo.\n"
 				"He begins explaining why you shouldn't go upstairs.\n"
 				"You attempt to defend your position.\n"
@@ -254,16 +258,13 @@ int main(void)
 			_printf("Congratulations.\n"
 				"You've accidentally entered another peer review.\n"
 				"Your request for bathroom access remains pending.\n\n"
-				"  >>> MISSION FAILED. Back to the classroom. <<<\n\n");
+				RED "  >>> MISSION FAILED. Back to the classroom. <<<\n\n" RESET);
 			continue;
 		}
 		/* The final breakthrough */
 		else if (choice == 2)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ ACCESS GRANTED ]\n"
-				"--------------------------------------------------\n\n"
-				"You look at Theo.\n"
+			_printf("You look at Theo.\n"
 				"You look at the squatter.\n"
 				"You look at the stairs.\n"
 				"Enough.\n\n"
@@ -275,14 +276,15 @@ int main(void)
 				"Another step.\n"
 				"And finally...\n"
 				"You see it.\n\n"
-				"The bathroom.\n\n");
+				"The bathroom.\n\n"
+				"\n--------------------------------------------------\n"
+				GREEN "  [ ACCESS GRANTED ]\n" RESET
+				"--------------------------------------------------\n\n");
 		}
 		/* The mysterious squatter */
 		else if (choice == 3)
 		{
-			_printf("\n--------------------------------------------------\n"
-				"  [ RESOURCE ALREADY OCCUPIED - MISSION FAILED ]\n"
-				"--------------------------------------------------\n\n"
+			_printf("\n"
 				"You approach the squatter cautiously.\n"
 				"They look remarkably comfortable.\n"
 				"You begin to suspect that they have claimed permanent\n"
@@ -292,16 +294,16 @@ int main(void)
 				"An unfortunate decision.\n"
 				"You have surrendered your access to the bathroom\n"
 				"without even attempting to resolve the problem.\n\n"
-				"  >>> MISSION FAILED. Back to the classroom. <<<\n\n");
+				RED "  >>> MISSION FAILED. Back to the classroom. <<<\n\n" RESET);
 			continue;
 		}
 		/* Invalid choice */
 		else
 		{
 			_printf("\n--------------------------------------------------\n"
-				"  [ INVALID CHOICE ]\n"
+				RED "  [ INVALID CHOICE ]\n"
 				"--------------------------------------------------\n\n"
-				"Read the F****** manual!\n\n"
+				"Read the F****** manual!\n\n" RESET
 				"  >>> Back to the classroom. <<<\n\n");
 			continue;
 		}
@@ -311,9 +313,9 @@ int main(void)
 
 	/* Victory */
 	_printf("==================================================\n");
-	_printf("  [ VICTORY ]  |  Progress: %d%%\n", 100);
+	_printf(GREEN "  [ VICTORY ]  |  Progress: %d%%\n" RESET, 100);
 	_printf("==================================================\n\n");
-	_printf("Congratulations! You finally got to the bathrooms!\n\n");
+	_printf(REVERSE BRIGHT GREEN "Congratulations! You finally got to the bathrooms!\n\n" RESET);
 
 	return (0);
 }
